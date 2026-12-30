@@ -11979,7 +11979,7 @@
   "Working endpoints": {
     "value": "Рабочие endpoint'ы"
   },
-  "subscription server returned status %d (unauthorized - subscription token may have expired)": {
+  "subscription server returned status %d (unauthorized — subscription token may have expired)": {
     "value": "сервер подписки ответил кодом %d (доступ не подтверждён: срок ключа подписки мог истечь)"
   }
 }
