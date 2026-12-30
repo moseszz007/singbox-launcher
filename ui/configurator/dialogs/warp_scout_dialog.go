@@ -388,16 +388,14 @@ func ShowWarpScoutDialog(binDir string, addServers func(folderID string, uris []
 		default:
 			statusLabel.SetText(st.State)
 		}
-		if st.State == "scanning" || st.State == "done" {
+		busy := st.State == "scanning" || st.State == "preparing" || st.State == "registering" || st.State == "starting"
+		if busy {
 			startBtn.Disable()
 			sniBtn.Disable()
+			stopBtn.Enable()
 		} else {
 			startBtn.Enable()
 			sniBtn.Enable()
-		}
-		if st.State == "scanning" || st.State == "preparing" || st.State == "registering" || st.State == "starting" {
-			stopBtn.Enable()
-		} else {
 			stopBtn.Disable()
 		}
 
