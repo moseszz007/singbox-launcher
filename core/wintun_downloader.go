@@ -27,8 +27,8 @@ const WinTunDownloadURL = "https://www.wintun.net/builds/wintun-%s.zip"
 
 // winTunGitHubFallbackURL returns the fallback URL for wintun zip from the repo assets (branch from GetMyBranch).
 func winTunGitHubFallbackURL() string {
-	return fmt.Sprintf("https://raw.githubusercontent.com/Leadaxe/singbox-launcher/%s/assets/wintun-%s.zip",
-		constants.GetMyBranch(), WinTunVersion)
+	return fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/assets/wintun-%s.zip",
+		constants.LauncherRepo, constants.GetMyBranch(), WinTunVersion)
 }
 
 // ErrCoreDirReadOnly — каталог выбранного ядра не пишется (поставляемое ядро в

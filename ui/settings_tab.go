@@ -79,6 +79,45 @@ func BuildSettingsContent(ac *core.AppController) (fyne.CanvasObject, func()) {
 		ac.StateService.SetAutoPingAfterConnectEnabled(enabled)
 	}
 
+	// Telegram WS Proxy: Telegram app traffic from the TUN inbound goes to the
+	// embedded tg-ws-proxy-rs (WebSocket) instead of the VPN tunnel.
+	tgwsCheck := fynewidget.NewSwitch(nil)
+	tgwsOnlyCheck := fynewidget.NewSwitch(nil)
+	{
+		st := locale.LoadSettings(binDir)
+		tgwsCheck.SetChecked(st.TelegramWSProxyEnabled)
+		tgwsOnlyCheck.SetChecked(st.TelegramWSOnly)
+	}
+	applyTgWsSettings := func() {
+		enabled := tgwsCheck.Checked
+		only := tgwsOnlyCheck.Checked
+		if !saveSettings(ac.UIService.MainWindow, binDir, func(s *locale.Settings) {
+			s.TelegramWSProxyEnabled = enabled
+			s.TelegramWSOnly = only
+		}) {
+			st := locale.LoadSettings(binDir)
+			setCheckQuietly(&tgwsCheck.Check, st.TelegramWSProxyEnabled)
+			setCheckQuietly(&tgwsOnlyCheck.Check, st.TelegramWSOnly)
+			return
+		}
+		// The next Start/Restart rebuilds config.json with the injected rules.
+		ac.StateService.MarkConfigStale()
+		if enabled {
+			go func() {
+				if err := ac.EnsureTgWsBinary(); err != nil {
+					fyne.Do(func() {
+						dialogs.ShowError(ac.UIService.MainWindow, fmt.Errorf("%s: %s", locale.T("Telegram WS Proxy"), err.Error()))
+					})
+				}
+			}()
+		}
+		if ac.RunningState != nil && ac.RunningState.IsRunning() {
+			dialogs.ShowInfo(ac.UIService.MainWindow, locale.T("Telegram WS Proxy"), locale.T("Restart VPN to apply."))
+		}
+	}
+	tgwsCheck.OnChanged = func(bool) { applyTgWsSettings() }
+	tgwsOnlyCheck.OnChanged = func(bool) { applyTgWsSettings() }
+
 	// --- Subscription User-Agent override -----------------------------------
 	// Empty entry → fetcher falls back to BuildSubscriptionUserAgent (the
 	// default UA shown as the placeholder). Reset button just clears the
@@ -241,6 +280,12 @@ func BuildSettingsContent(ac *core.AppController) (fyne.CanvasObject, func()) {
 	// В разделе Connection: «запускать при входе» — поведение подключения.
 	connRows := []fyne.CanvasObject{
 		fynewidget.NewSettingsRow(locale.T("Auto-ping on connect"), "", autoPingCheck),
+		fynewidget.NewSettingsRow(locale.T("Telegram WS Proxy"),
+			locale.T("Routes Telegram traffic through the embedded tg-ws-proxy (WebSocket) instead of the VPN tunnel. Works only in TUN mode. Restart VPN to apply."),
+			tgwsCheck),
+		fynewidget.NewSettingsRow(locale.T("Telegram WS Only"),
+			locale.T("Telegram goes through the WS proxy, all other traffic goes directly. Restart VPN to apply."),
+			tgwsOnlyCheck),
 	}
 	refresh := refreshStorage
 	if core.AutostartSupported {
@@ -267,6 +312,8 @@ func BuildSettingsContent(ac *core.AppController) (fyne.CanvasObject, func()) {
 		st := locale.LoadSettings(binDir)
 		setCheckQuietly(&autoUpdateCheck.Check, ac.StateService.IsAutoUpdateEnabled())
 		setCheckQuietly(&autoPingCheck.Check, ac.StateService.IsAutoPingAfterConnectEnabled())
+		setCheckQuietly(&tgwsCheck.Check, st.TelegramWSProxyEnabled)
+		setCheckQuietly(&tgwsOnlyCheck.Check, st.TelegramWSOnly)
 		setEntryQuietly(uaEntry, st.SubscriptionUserAgent)
 		refreshLang()
 		refreshSubDefaults(st)

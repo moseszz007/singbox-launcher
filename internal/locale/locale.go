@@ -286,8 +286,8 @@ func LoadExternalLocales(localeDir string) {
 
 // GetLocaleURL returns the GitHub raw URL for a given locale file.
 func GetLocaleURL(langCode string) string {
-	return fmt.Sprintf("https://raw.githubusercontent.com/Leadaxe/singbox-launcher/%s/bin/locale/%s.json",
-		constants.GetMyBranch(), langCode)
+	return fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/bin/locale/%s.json",
+		constants.LauncherRepo, constants.GetMyBranch(), langCode)
 }
 
 // DownloadLocale downloads a single locale file from GitHub and saves it to localeDir.

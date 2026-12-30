@@ -89,9 +89,9 @@ func CreateHelpTab(ac *core.AppController) fyne.CanvasObject {
 	}
 
 	githubLink := widget.NewHyperlink(locale.T("GitHub Repository"), nil)
-	_ = githubLink.SetURLFromString("https://github.com/Leadaxe/singbox-launcher")
+	_ = githubLink.SetURLFromString("https://github.com/" + constants.LauncherRepo)
 	githubLink.OnTapped = func() {
-		if err := platform.OpenURL("https://github.com/Leadaxe/singbox-launcher"); err != nil {
+		if err := platform.OpenURL("https://github.com/" + constants.LauncherRepo); err != nil {
 			debuglog.ErrorLog("toolsTab: Failed to open GitHub link: %v", err)
 			dialogs.ShowError(ac.UIService.MainWindow, err)
 		}

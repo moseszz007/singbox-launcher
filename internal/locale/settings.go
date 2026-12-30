@@ -59,6 +59,14 @@ type Settings struct {
 	// текущей AppVersion: если меньше → шаблон этой версии скачивается и
 	// заменяет протухший (формат шаблона мог разойтись между версиями), старый
 	// до того не трогается. См. SPEC 046, core.RefreshTemplateIfStale.
+	// TelegramWSProxyEnabled enables the embedded tg-ws-proxy (Telegram MTProto
+	// over WebSocket) transparent mode: Telegram TCP traffic from tun-in is
+	// routed to a local SOCKS outbound served by tg-ws-proxy-rs. Off by default.
+	TelegramWSProxyEnabled bool `json:"telegram_ws_proxy_enabled,omitempty"`
+	// TelegramWSOnly routes Telegram through the WS proxy while all other
+	// traffic goes directly (route.final = direct-out). Requires TelegramWSProxyEnabled.
+	TelegramWSOnly bool `json:"telegram_ws_only,omitempty"`
+
 	LastTemplateLauncherVersion string `json:"last_template_launcher_version,omitempty"`
 	// LastLocaleLauncherVersion — версия лаунчера, которая в последний раз
 	// обновила bin/locale/*.json. Апдейт заменяет только бинарь (bin/

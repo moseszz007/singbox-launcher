@@ -195,6 +195,11 @@ var GitHubDownloadMirrors = []string{
 
 const SingboxCoreRepo = "Leadaxe/sing-box-lx" // core for all platforms (XHTTP + AmneziaWG)
 
+// LauncherRepo - GitHub repository that hosts this fork's launcher releases,
+// auto-update checks, template/locale/wintun downloads. The core still comes
+// from SingboxCoreRepo (Leadaxe/sing-box-lx) and WARP/Mesa assets from upstream.
+const LauncherRepo = "moseszz007/singbox-launcher"
+
 // Pinned sing-box core version for this launcher build (SPEC 046 / 072).
 // A fork tag `X.Y.Z-lx.N` — the fork binary prints the full tag in
 // `sing-box version`, so the strict-equality reinstall check still holds.

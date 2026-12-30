@@ -271,7 +271,8 @@ func GetTemplateURL() string {
 		ref = constants.GetMyBranch()
 	}
 	return fmt.Sprintf(
-		"https://raw.githubusercontent.com/Leadaxe/singbox-launcher/%s/bin/%s",
+		"https://raw.githubusercontent.com/%s/%s/bin/%s",
+		constants.LauncherRepo,
 		ref,
 		TemplateFileName,
 	)

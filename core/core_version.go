@@ -55,11 +55,11 @@ func (ac *AppController) GetLatestLauncherVersion() (string, error) {
 		name string
 		url  string
 	}{
-		{"GitHub API", "https://api.github.com/repos/Leadaxe/singbox-launcher/releases/latest"},
+		{"GitHub API", "https://api.github.com/repos/" + constants.LauncherRepo + "/releases/latest"},
 		// ghproxy.com used to be the mirror here, but it answers with its own
 		// HTML landing page (hence the "invalid character '<'" parse errors in
-		// the logs) — it is not a working fallback.
-		{"GitHub Mirror (ghfast)", "https://ghfast.top/https://api.github.com/repos/Leadaxe/singbox-launcher/releases/latest"},
+		// the logs) - it is not a working fallback.
+		{"GitHub Mirror (ghfast)", "https://ghfast.top/https://api.github.com/repos/" + constants.LauncherRepo + "/releases/latest"},
 	}
 
 	for _, source := range sources {

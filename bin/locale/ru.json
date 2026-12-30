@@ -11835,7 +11835,151 @@
   "subscription server returned status %d (server error — subscription provider is having issues)": {
     "value": "сервер подписки ответил кодом %d (неполадки у провайдера)"
   },
-  "subscription server returned status %d (unauthorized — subscription token may have expired)": {
+  "Telegram WS Proxy": {
+    "value": "Telegram WS Proxy"
+  },
+  "Telegram WS Only": {
+    "value": "Только Telegram WS"
+  },
+  "Telegram goes through the WS proxy, all other traffic goes directly. Restart VPN to apply.": {
+    "value": "Telegram идёт через WS-прокси, остальной трафик — напрямую. Перезапустите VPN, чтобы применить."
+  },
+  "Routes Telegram traffic through the embedded tg-ws-proxy (WebSocket) instead of the VPN tunnel. Works only in TUN mode. Restart VPN to apply.": {
+    "value": "Направляет трафик Telegram через встроенный tg-ws-proxy (WebSocket) вместо VPN-туннеля. Работает только в режиме TUN. Перезапустите VPN, чтобы применить."
+  },
+  "Restart VPN to apply.": {
+    "value": "Перезапустите VPN, чтобы применить."
+  },
+  "WarpScout": {
+    "value": "WarpScout"
+  },
+  "WarpScout finds Cloudflare WARP endpoints and SNI that work from this network.": {
+    "value": "WarpScout находит рабочие Cloudflare WARP endpoint'ы и SNI в этой сети."
+  },
+  "IPv6": {
+    "value": "IPv6"
+  },
+  "Full scan": {
+    "value": "Полное сканирование"
+  },
+  "Speed test": {
+    "value": "Тест скорости"
+  },
+  "Auto I1": {
+    "value": "Авто I1"
+  },
+  "Auto-add working SNI": {
+    "value": "Автодобавление рабочих SNI"
+  },
+  "Idle": {
+    "value": "Ожидание"
+  },
+  "Target (IP/CIDR, empty = auto)": {
+    "value": "Цель (IP/CIDR, пусто = авто)"
+  },
+  "Port (empty = auto)": {
+    "value": "Порт (пусто = авто)"
+  },
+  "Timeout, s": {
+    "value": "Таймаут, с"
+  },
+  "Jobs": {
+    "value": "Потоки"
+  },
+  "Sample per subnet": {
+    "value": "Адресов на подсеть"
+  },
+  "Tunnel pings": {
+    "value": "Пингов через туннель"
+  },
+  "Ping target": {
+    "value": "Цель пинга"
+  },
+  "Best by": {
+    "value": "Лучший по"
+  },
+  "Inner protocol": {
+    "value": "Внутренний протокол"
+  },
+  "Sweep ports": {
+    "value": "Перебор портов"
+  },
+  "Through endpoint": {
+    "value": "Через endpoint"
+  },
+  "Include nodes": {
+    "value": "Включить узлы"
+  },
+  "Exclude nodes": {
+    "value": "Исключить узлы"
+  },
+  "Include countries": {
+    "value": "Включить страны"
+  },
+  "Exclude countries": {
+    "value": "Исключить страны"
+  },
+  "Junk count (jc)": {
+    "value": "Мусор: количество (jc)"
+  },
+  "Junk min": {
+    "value": "Мусор: минимум"
+  },
+  "Junk max": {
+    "value": "Мусор: максимум"
+  },
+  "Junk I1": {
+    "value": "Мусор I1"
+  },
+  "Gen I1": {
+    "value": "Генерировать I1"
+  },
+  "MASQUE SNI": {
+    "value": "MASQUE SNI"
+  },
+  "MASQUE attempts": {
+    "value": "Попытки MASQUE"
+  },
+  "SNI list": {
+    "value": "Список SNI"
+  },
+  "Scan": {
+    "value": "Сканировать"
+  },
+  "Scan SNI": {
+    "value": "Сканировать SNI"
+  },
+  "Add working SNI": {
+    "value": "Добавить рабочие SNI"
+  },
+  "Added to servers. Save the configuration to use them.": {
+    "value": "Добавлено в серверы. Сохраните конфигурацию, чтобы их использовать."
+  },
+  "Adding...": {
+    "value": "Добавление..."
+  },
+  "No working SNI to add": {
+    "value": "Нет рабочих SNI для добавления"
+  },
+  "WarpScout config failed": {
+    "value": "Не удалось получить конфиг WarpScout"
+  },
+  "Preparing WarpScout...": {
+    "value": "Подготовка WarpScout..."
+  },
+  "Registering WARP account...": {
+    "value": "Регистрация аккаунта WARP..."
+  },
+  "Scanning": {
+    "value": "Сканирование"
+  },
+  "SNI results": {
+    "value": "Результаты SNI"
+  },
+  "Working endpoints": {
+    "value": "Рабочие endpoint'ы"
+  },
+  "subscription server returned status %d (unauthorized - subscription token may have expired)": {
     "value": "сервер подписки ответил кодом %d (доступ не подтверждён: срок ключа подписки мог истечь)"
   }
 }

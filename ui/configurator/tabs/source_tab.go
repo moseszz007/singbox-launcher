@@ -274,6 +274,16 @@ func CreateSourcesTab(presenter *wizardpresentation.WizardPresenter) fyne.Canvas
 		wizarddialogs.ShowAddWarpDialog(presenter, nil, applyAddedSources, quick, false)
 	}
 
+	// WarpScout: scans Cloudflare WARP endpoints / MASQUE H2 SNI and adds the
+	// working ones as masque:// / wireguard:// / WG-AWG INI into the WARP folder.
+	warpScoutAction := func() {
+		binDir := ""
+		if ac := presenter.Controller(); ac != nil && ac.FileService != nil {
+			binDir = ac.FileService.Layout.Data.Bin()
+		}
+		wizarddialogs.ShowWarpScoutDialog(binDir, warpQuickAdd)
+	}
+
 	// «Add server» — ручная форма: SOCKS5/HTTP по полям либо Source (любой
 	// текст, который понимает Add). У этих схем полей мало, а у HTTP-прокси
 	// ещё и нестандартный префикс (proxy-http://), который человеку негде
@@ -478,6 +488,7 @@ func CreateSourcesTab(presenter *wizardpresentation.WizardPresenter) fyne.Canvas
 			items = []*fyne.MenuItem{
 				fyne.NewMenuItem(locale.T("Add server"), addServerAction),
 				fyne.NewMenuItem(locale.T("Add WARP"), addWarpAction),
+				fyne.NewMenuItem(locale.T("WarpScout"), warpScoutAction),
 				fyne.NewMenuItem(locale.T("Add from file"), addFromFile),
 			}
 			// Обкатка заход 3: «Fill from subscription…» — ТОТ ЖЕ пункт, что
@@ -501,6 +512,7 @@ func CreateSourcesTab(presenter *wizardpresentation.WizardPresenter) fyne.Canvas
 				fyne.NewMenuItem(locale.T("Add hop chain"), addChainAction),
 				fyne.NewMenuItem(locale.T("Add auto group"), addGroupAction),
 				fyne.NewMenuItem(locale.T("Add WARP"), addWarpAction),
+				fyne.NewMenuItem(locale.T("WarpScout"), warpScoutAction),
 				fyne.NewMenuItem(locale.T("Add from file"), addFromFileAction),
 				fyne.NewMenuItem(locale.T("Free community servers"), getFreeVPNAction),
 			}

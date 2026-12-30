@@ -335,6 +335,9 @@ func (svc *ProcessService) startOnce(gen uint64, skipRunningCheck ...bool) error
 	// Прежнее «логируем и стартуем со старым config.json» прятало провал:
 	// ядро работало, а настройки не применялись, и узнать об этом было
 	// неоткуда.
+	// Telegram WS Proxy: make sure the binary is in place before the rebuild,
+	// so the rebuild can inject the local socks inbound/outbound and rules.
+	svc.prepareTgWsBeforeRebuild()
 	err := ac.rebuildConfigBeforeStart(false, func() bool { return svc.startCancelled(gen) })
 	if svc.startCancelled(gen) {
 		return errStartCancelled
@@ -362,6 +365,10 @@ func (svc *ProcessService) startOnce(gen uint64, skipRunningCheck ...bool) error
 		}
 		return errNoCapabilities
 	}
+
+	// Start the embedded Telegram WS proxy before sing-box (it listens on
+	// loopback only; sing-box connects to it for Telegram CIDRs).
+	svc.startTgWs()
 
 	// Reload Clash API configuration from config.json before starting
 	// This ensures we pick up any changes made via wizard or manual config edits
@@ -392,8 +399,10 @@ func (svc *ProcessService) startOnce(gen uint64, skipRunningCheck ...bool) error
 				return nil
 			}
 			if svc.startCancelled(gen) {
+				svc.stopTgWs()
 				return errStartCancelled // окно ошибки после Stop ни к чему
 			}
+			svc.stopTgWs()
 			// Отказ гейта копии уже показан своим диалогом с командой.
 			if !errors.Is(err, errPrivilegedCopyNotReady) {
 				ac.ShowStartupError(err)
@@ -407,6 +416,7 @@ func (svc *ProcessService) startOnce(gen uint64, skipRunningCheck ...bool) error
 	// Под мьютексом: Stop, прошедший раньше, поднял stopGen, а пришедший
 	// позже дождётся запуска и остановит ядро.
 	if svc.startCancelled(gen) {
+		svc.stopTgWs()
 		return errStartCancelled
 	}
 
@@ -418,6 +428,7 @@ func (svc *ProcessService) startOnce(gen uint64, skipRunningCheck ...bool) error
 	if classicElevatedUsesCopy() {
 		path, logFile, err := ac.elevatedClassicStart()
 		if err != nil {
+			svc.stopTgWs()
 			// Отказ гейта копии уже показан своим диалогом с командой.
 			if !errors.Is(err, errPrivilegedCopyNotReady) {
 				ac.ShowStartupError(err)
@@ -459,6 +470,7 @@ func (svc *ProcessService) startOnce(gen uint64, skipRunningCheck ...bool) error
 		_ = privilegedLog.Close()
 	}
 	if err := startErr; err != nil {
+		svc.stopTgWs()
 		ac.ShowStartupError(fmt.Errorf("failed to start Sing-Box process: %w", err))
 		debuglog.ErrorLog("startSingBox: Failed to start Sing-Box: %v", err)
 		return fmt.Errorf("failed to start the sing-box process: %w", err)
@@ -586,6 +598,7 @@ func (svc *ProcessService) onPrivilegedScriptExited(scriptPID int) {
 	ac.SingboxPrivilegedPID = 0
 	ac.SingboxPrivilegedSingboxPID = 0
 	ac.SingboxPrivilegedPIDFile = ""
+	svc.stopTgWs()
 	ac.RunningState.Set(false)
 
 	// SPEC 070: shared crash/restart decision. Privileged путь не имеет err
@@ -664,6 +677,10 @@ func (svc *ProcessService) Monitor(cmdToMonitor *exec.Cmd) {
 		debuglog.DebugLog("monitorSingBox: Process was restarted (PID changed from %d). This monitor is obsolete. Exiting.", monitoredPID)
 		return
 	}
+
+	// The Telegram WS proxy lives only while the core runs: stop it on any exit
+	// (Stop / Restart / crash). Start will bring it back up again.
+	svc.stopTgWs()
 
 	// SPEC 070: shared crash/restart decision (steps 2-5). PID-check (step 1)
 	// stays above; err==nil graceful-exit is fed via cleanExit so the decision
@@ -771,6 +788,7 @@ func (svc *ProcessService) Monitor(cmdToMonitor *exec.Cmd) {
 // Stop attempts graceful shutdown, mirroring previous StopSingBoxProcess.
 func (svc *ProcessService) Stop() {
 	ac := svc.ac
+	svc.stopTgWs()
 	ac.CmdMutex.Lock()
 	svc.stopGen.Add(1)
 	ac.RestartRequestedByUser = false
@@ -871,6 +889,7 @@ func (svc *ProcessService) Stop() {
 // KillForRestart kills the sing-box process and asks the watcher to restart it (RestartRequestedByUser).
 func (svc *ProcessService) KillForRestart() {
 	ac := svc.ac
+	svc.stopTgWs()
 	ac.CmdMutex.Lock()
 
 	if !ac.RunningState.IsRunning() {

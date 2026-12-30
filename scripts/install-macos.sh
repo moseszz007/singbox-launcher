@@ -2,7 +2,7 @@
 echo "--------------------------------------------------------------"
 echo " "
 echo "Singbox-launcher MacOS Installer Script (0.5)"
-echo "Project url: https://github.com/Leadaxe/singbox-launcher/"
+echo "Project url: https://github.com/moseszz007/singbox-launcher/"
 echo " "
 echo "--------------------------------------------------------------"
 echo " "
@@ -15,7 +15,7 @@ if [[ "$(uname -s 2>/dev/null)" != "Darwin" ]]; then
   exit 1
 fi
 
-REPO="Leadaxe/singbox-launcher"
+REPO="moseszz007/singbox-launcher"
 
 # Parse arguments: first arg can be version or target, second arg is target (only if first is version)
 ARG1="${1:-}"

@@ -95,7 +95,7 @@ func downloadGetFree(target string) error {
 		return err
 	}
 	branch := constants.GetMyBranch()
-	src := fmt.Sprintf("https://raw.githubusercontent.com/Leadaxe/singbox-launcher/%s/bin/%s", branch, getFreeFileName)
+	src := fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/bin/%s", constants.LauncherRepo, branch, getFreeFileName)
 
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Get(src)

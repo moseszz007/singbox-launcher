@@ -666,7 +666,7 @@ func (tab *CoreDashboardTab) showUpdatePopup(currentVersion, latestVersion strin
 
 	// Создаем содержимое попапа
 	fyne.Do(func() {
-		downloadURL := "https://github.com/Leadaxe/singbox-launcher/releases/latest"
+		downloadURL := "https://github.com/" + constants.LauncherRepo + "/releases/latest"
 
 		var d dialog.Dialog
 		download := widget.NewButtonWithIcon(locale.T("Download from GitHub"), icons.External, func() {
