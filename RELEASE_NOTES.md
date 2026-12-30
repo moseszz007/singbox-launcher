@@ -1,8 +1,16 @@
 # Release Notes
 
-Полный черновик следующего релиза: [docs/release_notes/upcoming.md](docs/release_notes/upcoming.md) · последний релиз — [v2.5.5](docs/release_notes/2-5-5.md)
+Полный черновик следующего релиза: [docs/release_notes/upcoming.md](docs/release_notes/upcoming.md) · последний релиз — [v2.5.6](docs/release_notes/2-5-6.md)
 
 ---
+
+### Выжимка (RU) — v2.5.6
+
+Сборка форка: **встроенный Telegram WS Proxy** (Telegram через локальный `tg-ws-proxy-rs` вместо VPN-туннеля, режим «Только Telegram WS», переключатели в Настройках) и **WarpScout** (скан Cloudflare WARP endpoint'ов и MASQUE H2 SNI, добавление рабочих в папку WARP). Обновления лаунчера идут через репозиторий форка; DNS по умолчанию не менялись. Полностью: [2-5-6.md](docs/release_notes/2-5-6.md).
+
+### Highlights (EN) — v2.5.6
+
+Fork build: **embedded Telegram WS Proxy** (Telegram through local `tg-ws-proxy-rs` instead of the VPN tunnel, "Telegram WS Only" mode, Settings switches) and **WarpScout** (Cloudflare WARP endpoint and MASQUE H2 SNI scan, add working ones to the WARP folder). Launcher updates go through the fork repository; DNS defaults are unchanged. Full list: [2-5-6.md](docs/release_notes/2-5-6.md).
 
 ### Выжимка (RU) — v2.5.5
 
