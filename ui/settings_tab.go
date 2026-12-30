@@ -118,6 +118,53 @@ func BuildSettingsContent(ac *core.AppController) (fyne.CanvasObject, func()) {
 	tgwsCheck.OnChanged = func(bool) { applyTgWsSettings() }
 	tgwsOnlyCheck.OnChanged = func(bool) { applyTgWsSettings() }
 
+	// MagicDNS: DNS server URL for the built-in list of service domains.
+	magicDnsEntry := widget.NewEntry()
+	magicDnsEntry.SetPlaceHolder(core.DefaultMagicDNSURL)
+	magicDnsEntry.SetText(locale.LoadSettings(binDir).MagicDNSURL)
+	var (
+		magicDnsMu    sync.Mutex
+		magicDnsTimer *time.Timer
+	)
+	saveMagicDNS := func(text string) {
+		text = strings.TrimSpace(text)
+		if text == strings.TrimSpace(locale.LoadSettings(binDir).MagicDNSURL) {
+			return
+		}
+		if !saveSettings(ac.UIService.MainWindow, binDir, func(s *locale.Settings) { s.MagicDNSURL = text }) {
+			return
+		}
+		ac.StateService.MarkConfigStale()
+		if ac.RunningState != nil && ac.RunningState.IsRunning() {
+			fyne.Do(func() {
+				dialogs.ShowInfo(ac.UIService.MainWindow, locale.T("DNS for selected sites (DoH URL)"), locale.T("Restart VPN to apply."))
+			})
+		}
+	}
+	flushMagicDNS := func(text string) {
+		magicDnsMu.Lock()
+		if magicDnsTimer != nil {
+			magicDnsTimer.Stop()
+			magicDnsTimer = nil
+		}
+		magicDnsMu.Unlock()
+		saveMagicDNS(text)
+	}
+	magicDnsEntry.OnChanged = func(text string) {
+		magicDnsMu.Lock()
+		if magicDnsTimer != nil {
+			magicDnsTimer.Stop()
+		}
+		magicDnsTimer = time.AfterFunc(700*time.Millisecond, func() {
+			magicDnsMu.Lock()
+			magicDnsTimer = nil
+			magicDnsMu.Unlock()
+			saveMagicDNS(text)
+		})
+		magicDnsMu.Unlock()
+	}
+	magicDnsEntry.OnSubmitted = flushMagicDNS
+
 	// --- Subscription User-Agent override -----------------------------------
 	// Empty entry → fetcher falls back to BuildSubscriptionUserAgent (the
 	// default UA shown as the placeholder). Reset button just clears the
@@ -286,6 +333,9 @@ func BuildSettingsContent(ac *core.AppController) (fyne.CanvasObject, func()) {
 		fynewidget.NewSettingsRow(locale.T("Telegram WS Only"),
 			locale.T("Telegram goes through the WS proxy, all other traffic goes directly. Restart VPN to apply."),
 			tgwsOnlyCheck),
+		fynewidget.NewSettingsRow(locale.T("DNS for selected sites (DoH URL)"),
+			locale.T("DNS server for the built-in list of sites. Default: magicdns (https://dns.magicdns.ru/dns-query). Restart VPN to apply."),
+			magicDnsEntry),
 	}
 	refresh := refreshStorage
 	if core.AutostartSupported {
@@ -314,6 +364,7 @@ func BuildSettingsContent(ac *core.AppController) (fyne.CanvasObject, func()) {
 		setCheckQuietly(&autoPingCheck.Check, ac.StateService.IsAutoPingAfterConnectEnabled())
 		setCheckQuietly(&tgwsCheck.Check, st.TelegramWSProxyEnabled)
 		setCheckQuietly(&tgwsOnlyCheck.Check, st.TelegramWSOnly)
+		setEntryQuietly(magicDnsEntry, st.MagicDNSURL)
 		setEntryQuietly(uaEntry, st.SubscriptionUserAgent)
 		refreshLang()
 		refreshSubDefaults(st)

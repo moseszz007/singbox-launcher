@@ -11979,6 +11979,12 @@
   "Working endpoints": {
     "value": "Рабочие endpoint'ы"
   },
+  "DNS for selected sites (DoH URL)": {
+    "value": "DNS для выбранных сайтов (DoH URL)"
+  },
+  "DNS server for the built-in list of sites. Default: magicdns (https://dns.magicdns.ru/dns-query). Restart VPN to apply.": {
+    "value": "DNS-сервер для встроенного списка сайтов. По умолчанию: magicdns (https://dns.magicdns.ru/dns-query). Перезапустите VPN, чтобы применить."
+  },
   "subscription server returned status %d (unauthorized — subscription token may have expired)": {
     "value": "сервер подписки ответил кодом %d (доступ не подтверждён: срок ключа подписки мог истечь)"
   }

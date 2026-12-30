@@ -372,10 +372,7 @@ jobs:
 
   build-darwin:
     name: Build macOS
-    if: startsWith(github.ref, 'refs/tags/v') ||
-        (github.event_name == 'workflow_dispatch' &&
-          (github.event.inputs.run_mode == 'build' || github.event.inputs.run_mode == 'prerelease') &&
-          (github.event.inputs.target == '' || contains(github.event.inputs.target, 'macOS')))
+    if: (startsWith(github.ref, 'refs/tags/v') && (github.event_name != 'workflow_dispatch' || github.event.inputs.target == '' || contains(github.event.inputs.target, 'macOS'))) || (github.event_name == 'workflow_dispatch' && (github.event.inputs.run_mode == 'build' || github.event.inputs.run_mode == 'prerelease') && (github.event.inputs.target == '' || contains(github.event.inputs.target, 'macOS')))
     needs: meta
     runs-on: macos-latest
 

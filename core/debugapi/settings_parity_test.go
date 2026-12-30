@@ -190,7 +190,7 @@ var parityExceptions = []struct{ records, fields, reason string }{
 
 	{"settings", "debug_api_enabled debug_api_token debug_api_port", debugAPIOwn},
 	{"settings", "mixin_hints_off", windowView},
-	{"settings", "telegram_ws_proxy_enabled telegram_ws_only", "the embedded Telegram WS proxy runs only with the local core: the launcher downloads its binary and starts it with the core itself"},
+	{"settings", "telegram_ws_proxy_enabled telegram_ws_only magicdns_url", "local launcher switches: the embedded Telegram WS proxy and the DNS for selected sites work with the local core; the launcher manages them itself"},
 	{"settings", "auto_ping_after_connect_max_proxies", noWindow},
 	{"settings", "last_template_launcher_version last_locale_launcher_version last_launcher_version last_core_version config_data_root config_core_version config_state_print first_run_notice_shown hidden_data_notice_shown storage_leftover daemon_unsafe_notice_version daemon_system_proxy", ownWork},
 	{"settings", "daemon_server_fingerprint", "set by pairing: POST /daemon/pair"},

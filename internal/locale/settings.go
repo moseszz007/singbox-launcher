@@ -66,6 +66,9 @@ type Settings struct {
 	// TelegramWSOnly routes Telegram through the WS proxy while all other
 	// traffic goes directly (route.final = direct-out). Requires TelegramWSProxyEnabled.
 	TelegramWSOnly bool `json:"telegram_ws_only,omitempty"`
+	// MagicDNSURL - DNS server URL for the built-in list of service domains
+	// (DoH by default: https://dns.magicdns.ru/dns-query). Empty = default.
+	MagicDNSURL string `json:"magicdns_url,omitempty"`
 
 	LastTemplateLauncherVersion string `json:"last_template_launcher_version,omitempty"`
 	// LastLocaleLauncherVersion — версия лаунчера, которая в последний раз

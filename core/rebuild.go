@@ -318,6 +318,7 @@ func (ac *AppController) rebuildConfig(isForced bool, abandoned func() bool) (fa
 	if err != nil {
 		return fmt.Errorf("build: %w", err)
 	}
+	res.ConfigJSON = ac.magicDNSApplyConfig(res.ConfigJSON, layout.Data.Bin())
 	// Telegram WS Proxy transparent mode: inject the local socks inbound/outbound
 	// and Telegram route rules into the runtime config (no-op when disabled).
 	res.ConfigJSON = ac.tgWsApplyConfig(res.ConfigJSON, layout.Data.Bin())
@@ -379,6 +380,7 @@ func (ac *AppController) rebuildConfig(isForced bool, abandoned func() bool) (fa
 		if rerr != nil {
 			return buildRound{}, fmt.Errorf("rebuild after disabling a node: %w", rerr)
 		}
+		rres.ConfigJSON = ac.magicDNSApplyConfig(rres.ConfigJSON, layout.Data.Bin())
 		rres.ConfigJSON = ac.tgWsApplyConfig(rres.ConfigJSON, layout.Data.Bin())
 		res = rres // итог последней сборки — он и уедет на диск
 		return buildRound{ConfigJSON: rres.ConfigJSON, NodeLinks: build.WithoutMixinChanged(stateNodeLinks(pres), rres.MixinChangedTags)}, nil
