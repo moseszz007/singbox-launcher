@@ -46,6 +46,10 @@ type Inputs struct {
 	// Mixins — правки готового конфига, в порядке применения.
 	Mixins []mixin.Mixin
 
+	// MagicDNSURL — DNS URL для встроенного списка MagicDNS (пусто = шаг не
+	// применяется; продовые входы передают сохранённый URL или дефолт).
+	MagicDNSURL string
+
 	// DataDir — где лаунчер держит файлы наборов; ResourceDir — их каталог на
 	// удалённой машине, у этого компьютера пусто.
 	DataDir     paths.DataDir
@@ -65,7 +69,8 @@ func (in Inputs) graphContext() BuildContext {
 		Target:   in.Target,
 		Vars:     in.Vars,
 		Cache:    in.Nodes,
-		Route:    route,
+		Route:       route,
+		MagicDNSURL: in.MagicDNSURL,
 	}
 }
 

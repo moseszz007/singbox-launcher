@@ -1,26 +1,27 @@
 package core
 
 import (
+	"strings"
+
 	"singbox-launcher/core/build"
-	"singbox-launcher/internal/debuglog"
 	"singbox-launcher/internal/locale"
+	"singbox-launcher/internal/paths"
 )
 
 // DefaultMagicDNSURL is shown in the UI when the setting is empty.
 const DefaultMagicDNSURL = build.DefaultMagicDNSURL
 
-// magicDNSApplyConfig injects the magicdns DNS server and the rule for the
-// built-in domain list into the built config. The server URL comes from the
-// MagicDNS setting (empty = default https://dns.magicdns.ru/dns-query).
-func (ac *AppController) magicDNSApplyConfig(configJSON []byte, binDir string) []byte {
-	if ac == nil || ac.FileService == nil {
-		return configJSON
+// MagicDNSURLFor returns the effective MagicDNS URL for a data directory:
+// the stored setting or the default https://dns.magicdns.ru/dns-query.
+// Used by every config build path (state rebuild, wizard preview, edit check)
+// so all of them produce the same config.
+func MagicDNSURLFor(dataDir paths.DataDir) string {
+	url := ""
+	if dataDir != "" {
+		url = strings.TrimSpace(locale.LoadSettings(dataDir.Bin()).MagicDNSURL)
 	}
-	st := locale.LoadSettings(binDir)
-	out, err := build.MagicDNSApplyConfig(configJSON, st.MagicDNSURL)
-	if err != nil {
-		debuglog.WarnLog("magicdns: config injection failed, using original config: %v", err)
-		return configJSON
+	if url == "" {
+		return DefaultMagicDNSURL
 	}
-	return out
+	return url
 }

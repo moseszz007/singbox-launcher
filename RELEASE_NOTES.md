@@ -1,8 +1,16 @@
 # Release Notes
 
-Полный черновик следующего релиза: [docs/release_notes/upcoming.md](docs/release_notes/upcoming.md) · последний релиз — [v2.5.6](docs/release_notes/2-5-6.md)
+Полный черновик следующего релиза: [docs/release_notes/upcoming.md](docs/release_notes/upcoming.md) · последний релиз — [v2.5.7](docs/release_notes/2-5-7.md)
 
 ---
+
+### Выжимка (RU) — v2.5.7
+
+Исправляющий выпуск: MagicDNS встроен в общий конвейер сборки (живая пересборка, предпросмотр и проверка правок дают одинаковый конфиг), секция `dns` заменяется без потери JSONC-комментариев и форматирования. Включает возможности v2.5.6: Telegram WS Proxy, MagicDNS, WarpScout. Полностью: [2-5-7.md](docs/release_notes/2-5-7.md).
+
+### Highlights (EN) — v2.5.7
+
+Fix release: MagicDNS is built into the shared config pipeline (live rebuild, preview and edit check agree), and the `dns` section is replaced without losing JSONC comments/formatting. Includes the v2.5.6 features: Telegram WS Proxy, MagicDNS, WarpScout. Full list: [2-5-7.md](docs/release_notes/2-5-7.md).
 
 ### Выжимка (RU) — v2.5.6
 

@@ -86,6 +86,11 @@ type BuildContext struct {
 	// Mixins — правки готового конфига (Inputs.Mixins).
 	Mixins []mixin.Mixin
 
+	// MagicDNSURL — DNS URL для встроенного списка MagicDNS. Пусто — шаг не
+	// применяется (юнит-тесты без настроек); продовые входы всегда передают
+	// сохранённый URL или DefaultMagicDNSURL.
+	MagicDNSURL string
+
 	// laterTags — теги, которые добавят миксины: правило на такой тег не
 	// снимается.
 	laterTags map[string]bool
@@ -245,6 +250,14 @@ func BuildConfig(ctx BuildContext) (Result, error) {
 		res.ConfigJSON, res.MixinChangedTags = mixed.JSON, mixed.ChangedTags
 	}
 	dnsRulesByDomains(ctx, &res) // по итогу: DNS-правило мог добавить миксин
+	if ctx.MagicDNSURL != "" {
+		out, err := magicDNSApplyConfigInto(res.ConfigJSON, ctx.MagicDNSURL)
+		if err != nil {
+			debuglog.WarnLog("build: magicdns not injected: %v", err)
+		} else {
+			res.ConfigJSON = out
+		}
+	}
 	return res, nil
 }
 

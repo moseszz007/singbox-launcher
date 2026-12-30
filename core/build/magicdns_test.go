@@ -3,6 +3,8 @@ package build
 import (
 	"encoding/json"
 	"testing"
+
+	"github.com/muhammadmuzzammil1998/jsonc"
 )
 
 func magicDNSTestConfig(t *testing.T) []byte {
@@ -113,6 +115,22 @@ func TestMagicDNSApplyCustomAndIdempotent(t *testing.T) {
 	}
 	if srv["type"] != "tls" || srv["server_port"] != float64(8853) || srv["server"] != "dns.example" {
 		t.Fatalf("custom server: %#v", srv)
+	}
+}
+
+func TestMagicDNSApplyWithJSONCComments(t *testing.T) {
+	cfg := []byte("{\n  // leading comment\n  \"outbounds\": [\n    {\"type\": \"direct\", \"tag\": \"direct-out\"} // inline comment\n  ],\n  \"dns\": {\n    \"servers\": [],\n    \"rules\": []\n  }\n}\n")
+	out, err := MagicDNSApplyConfig(cfg, "")
+	if err != nil {
+		t.Fatalf("apply with comments: %v", err)
+	}
+	var root map[string]any
+	if err := json.Unmarshal(jsonc.ToJSON(out), &root); err != nil {
+		t.Fatalf("result is not valid JSONC: %v", err)
+	}
+	dns := root["dns"].(map[string]any)
+	if len(dns["servers"].([]any)) != 1 || len(dns["rules"].([]any)) != 1 {
+		t.Fatalf("unexpected dns section: %#v", dns)
 	}
 }
 

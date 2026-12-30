@@ -132,6 +132,7 @@ func modelBuildInputs(model *wizardmodels.WizardModel) build.Inputs {
 	in.DNSFinal, in.DNSStrategy = model.DNSFinal, model.DNSStrategy
 	in.DataDir, in.ResourceDir = model.DataDir, model.ResourceDir
 	in.Mixins = model.Mixins
+	in.MagicDNSURL = corepkg.MagicDNSURLFor(model.DataDir)
 	return in
 }
 
